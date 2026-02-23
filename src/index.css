@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&family=Rajdhani:wght@300;500;700&display=swap');
+
+:root {
+  --kw-red: #ff0000;
+  --kw-red-dim: #5c0000;
+  --kw-red-glow: rgba(255, 0, 0, 0.4);
+  --bg-black: #000000;
+  --bg-gradient: radial-gradient(circle at center, #1a0202 0%, #1a1200 40%, #000000 100%);
+  --hud-grey: #121212;
+  --hud-border: rgba(255, 0, 0, 0.3);
+  --hud-text: #ffffff;
+  
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-hud: 'Rajdhani', sans-serif;
+
+  background-color: var(--bg-black);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+body {
+  font-family: var(--font-hud);
+  color: var(--hud-text);
+  overflow-x: hidden;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  line-height: 1.4;
+}
+
+/* Mobile-Specific Form Alignment */
+@media (max-width: 768px) {
+  .hud-container {
+    padding: 2rem 1rem !important;
+  }
+  
+  input, textarea {
+    font-size: 16px !important; /* Prevents iOS zoom */
+  }
+
+  h2 {
+    letter-spacing: 0.1em !important;
+  }
+}
+
+/* Scanline Effect - Subtle */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%);
+  z-index: 9999;
+  background-size: 100% 4px;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 8rem 5%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 5rem 1rem;
+    min-height: auto;
+  }
+}
+
+.hud-container {
+  border: 1px solid var(--hud-border);
+  position: relative;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.hud-container:hover {
+  border-color: var(--kw-red);
+  box-shadow: 0 0 40px rgba(255, 0, 0, 0.15);
+  background: rgba(10, 0, 0, 0.8);
+}
+
+.hud-brackets::before, .hud-brackets::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: var(--kw-red);
+  border-style: solid;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.hud-brackets::before {
+  top: -2px;
+  left: -2px;
+  border-width: 3px 0 0 3px;
+}
+
+.hud-brackets::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 3px 3px 0;
+}
+
+.hud-container:hover.hud-brackets::before,
+.hud-container:hover.hud-brackets::after {
+  width: 45px;
+  height: 45px;
+  filter: drop-shadow(0 0 10px var(--kw-red));
+}
+
+.gradient-text {
+  background: linear-gradient(to bottom, #fff 30%, var(--kw-red) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px var(--kw-red-glow));
+}
+
+button {
+  background: transparent;
+  border: 1px solid var(--kw-red);
+  color: #fff;
+  padding: 1.2rem 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+  overflow: hidden;
+  width: fit-content;
+  z-index: 1;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.4), transparent);
+  transition: 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  background: rgba(255, 0, 0, 0.1);
+  box-shadow: 0 0 30px var(--kw-red-glow);
+  transform: translateY(-3px);
+  border-color: #fff;
+}
+
+.telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--kw-red);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+}
+
+.telemetry-value {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: #fff;
+  font-weight: 400;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanner {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--kw-red), transparent);
+  box-shadow: 0 0 30px var(--kw-red);
+  opacity: 0.2;
+  animation: scan 10s linear infinite;
+  z-index: 5;
+  pointer-events: none;
+}
+
+
